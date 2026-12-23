@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeskGate Cockpit · Interactive Preview</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./css/app.css" />
+</head>
+<body>
+  <div class="preview-banner">
+    <div>
+      <strong>Interactive Preview · Sample Data</strong>
+      · Fictional invoices, refunds, claims, and contacts. Nothing leaves this browser.
+    </div>
+    <div class="banner-actions">
+      <button class="btn btn-secondary" id="resetSample" type="button">Reset Sample Data</button>
+      <a href="../index.html">Back to landing page</a>
+    </div>
+  </div>
+
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="../index.html">
+        <img src="../assets/logo.svg" alt="" width="32" height="32" />
+        DeskGate
+      </a>
+      <button class="nav-btn active" data-view="queue" type="button">Approval Queue <span class="badge" id="pendingBadge">4</span></button>
+      <button class="nav-btn" data-view="runbooks" type="button">Workflow Runbooks</button>
+      <button class="nav-btn" data-view="policies" type="button">Policies & Guardrails</button>
+      <button class="nav-btn" data-view="audit" type="button">Audit Trail</button>
+      <button class="nav-btn" data-view="export" type="button">Export to Agent</button>
+      <div class="kill-pill" id="killPill">Kill switch is on. Active runs are halted.</div>
+    </aside>
+
+    <main class="main">
+      <section class="view active" id="view-queue">
+        <div class="topbar">
+          <div>
+            <h1>Approval Queue</h1>
+            <p class="muted">Review paused computer-use actions before the agent clicks Pay, Send, Submit, or Export.</p>
+          </div>
+        </div>
+        <div class="split">
+          <div class="panel queue-list" id="queueList"></div>
+          <div class="panel inspector" id="inspector"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-runbooks">
+        <div class="topbar">
+          <div>
+            <h1>Workflow Runbooks</h1>
+            <p class="muted">Run a live simulation. The agent advances step by step and pauses at the approval gate.</p>
+          </div>
+          <button class="btn btn-primary" id="newRunbookBtn" type="button">+ New Runbook</button>
+        </div>
+        <div class="runbook-grid" id="runbookGrid"></div>
+        <div class="panel sim-panel" id="simPanel"></div>
+      </section>
+
+      <section class="view" id="view-policies">
+        <div class="topbar">
+          <div>
+            <h1>Policies & Guardrails</h1>
+            <p class="muted">These controls are saved in this browser and applied to simulations, exports, and the audit trail.</p>
+          </div>
+        </div>
+        <div class="policy-grid">
+          <div class="panel policy-card">
+            <h2>Action gates</h2>
+            <div class="form-row">
+              <label for="spendCap">Autonomous spend cap ($)</label>
+              <input id="spendCap" type="number" min="0" step="1" />
+            </div>
+            <div class="toggle">
+              <span>Require approval for external emails</span>
+              <input id="approveEmails" type="checkbox" />
+            </div>
+            <div class="toggle">
+              <span>Require approval for deletes</span>
+              <input id="approveDeletes" type="checkbox" />
+            </div>
+            <div class="toggle">
+              <span>Require approval for exports</span>
+              <input id="approveExports" type="checkbox" />
+            </div>
+            <button class="btn btn-primary" id="savePolicies" type="button">Save guardrails</button>
+          </div>
+          <div class="panel policy-card">
+            <h2>Domain tags</h2>
+            <div class="form-row">
+              <label for="allowedInput">Allowed domain</label>
+              <input id="allowedInput" placeholder="example.com" />
+            </div>
+            <button class="btn btn-secondary" id="addAllowed" type="button">Add allowed domain</button>
+            <div class="tag-list" id="allowedTags"></div>
+            <div class="form-row">
+              <label for="blockedInput">Blocked domain</label>
+              <input id="blockedInput" placeholder="risky.example" />
+            </div>
+            <button class="btn btn-secondary" id="addBlocked" type="button">Add blocked domain</button>
+            <div class="tag-list" id="blockedTags"></div>
+            <h2>Global Emergency Kill Switch</h2>
+            <p class="muted">Halt every active run immediately. Simulations cannot continue until the switch is turned off.</p>
+            <button class="btn btn-kill" id="killSwitchBtn" type="button">Engage Kill Switch</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-audit">
+        <div class="topbar">
+          <div>
+            <h1>Audit Trail</h1>
+            <p class="muted">Search agent steps and human decisions, then export the current filtered view.</p>
+          </div>
+        </div>
+        <div class="toolbar">
+          <input id="auditSearch" placeholder="Search actions, actors, details" />
+          <select id="auditFilter">
+            <option value="all">All events</option>
+            <option value="agent_step">Agent steps</option>
+            <option value="human">Human decisions</option>
+            <option value="policy">Policy checks</option>
+            <option value="system">System</option>
+          </select>
+          <button class="btn btn-secondary" id="exportJson" type="button">Export JSON</button>
+          <button class="btn btn-secondary" id="exportCsv" type="button">Export CSV</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Actor</th>
+                <th>Type</th>
+                <th>Action</th>
+                <th>Result</th>
+                <th>Detail</th>
+              </tr>
+            </thead>
+            <tbody id="auditBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="view" id="view-export">
+        <div class="topbar">
+          <div>
+            <h1>Export to Agent</h1>
+            <p class="muted">Preview a NOCA/Skydive-compatible YAML policy bundle or a SKILL.md runbook using the active guardrails.</p>
+          </div>
+        </div>
+        <div class="export-grid">
+          <div class="panel policy-card">
+            <div class="form-row">
+              <label for="exportRunbook">Runbook</label>
+              <select id="exportRunbook"></select>
+            </div>
+            <div class="form-row">
+              <label for="exportFormat">Format</label>
+              <select id="exportFormat">
+                <option value="yaml">YAML policy bundle</option>
+                <option value="skill">SKILL.md runbook</option>
+              </select>
+            </div>
+            <button class="btn btn-secondary" id="copyExport" type="button">Copy</button>
+            <button class="btn btn-primary" id="downloadExport" type="button">Download</button>
+          </div>
+          <pre id="exportPreview"></pre>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="editModal">
+    <div class="modal-card">
+      <h2>Edit Action</h2>
+      <p class="muted">Adjust the pending instruction before the agent resumes. The original request stays in the audit trail.</p>
+      <div class="form-row">
+        <label for="editSummary">Action summary</label>
+        <textarea id="editSummary" rows="4"></textarea>
+      </div>
+      <div class="form-row">
+        <label for="editTarget">Click target</label>
+        <input id="editTarget" />
+      </div>
+      <button class="btn btn-primary" id="saveEdit" type="button">Save edit</button>
+      <button class="btn btn-secondary" id="cancelEdit" type="button">Cancel</button>
+    </div>
+  </div>
+
+  <div class="modal" id="runbookModal">
+    <div class="modal-card">
+      <h2>New Runbook</h2>
+      <div class="form-row">
+        <label for="rbName">Name</label>
+        <input id="rbName" />
+      </div>
+      <div class="form-row">
+        <label for="rbOwner">Owner</label>
+        <input id="rbOwner" placeholder="Operations" />
+      </div>
+      <div class="form-row">
+        <label for="rbAgent">Agent</label>
+        <input id="rbAgent" placeholder="NOCA-Finance" />
+      </div>
+      <div class="form-row">
+        <label for="rbDescription">Description</label>
+        <textarea id="rbDescription" rows="3"></textarea>
+      </div>
+      <div class="form-row">
+        <label for="rbSteps">Steps, one per line. Mark a gate with [gate]</label>
+        <textarea id="rbSteps" rows="6" placeholder="Open the portal&#10;Find the record&#10;[gate] Approve the payment&#10;Save the confirmation"></textarea>
+      </div>
+      <div class="form-error muted" id="rbError"></div>
+      <button class="btn btn-primary" id="saveRunbook" type="button">Save runbook</button>
+      <button class="btn btn-secondary" id="cancelRunbook" type="button">Cancel</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="./js/data.js"></script>
+  <script src="./js/store.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

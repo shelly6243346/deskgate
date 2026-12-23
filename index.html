@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeskGate — Human approval for computer-use AI agents</title>
+  <meta name="description" content="DeskGate is a visual runbook, live approval cockpit, and audit trail for computer-use AI agents. Automate desktop and web work, then approve high-stakes actions in one click." />
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./css/landing.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./index.html">
+        <img src="./assets/logo.svg" alt="" width="36" height="36" />
+        DeskGate
+      </a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteNav">Menu</button>
+      <nav class="nav" id="siteNav">
+        <a href="#features">Features</a>
+        <a href="#how">How It Works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-ghost" href="#waitlist">Join Waitlist</a>
+        <a class="btn btn-primary" href="./app/">Try Live Cockpit</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Human-in-the-loop control for computer-use agents</div>
+          <h1>Let agents click through real work. Keep a person on every high-stakes step.</h1>
+          <p class="lead">DeskGate is the visual runbook, live approval cockpit, and audit trail for computer-use AI agents. Operations, finance, and small business teams can automate repetitive desktop and web workflows — and pause for one-click approval before payments, customer emails, deletions, or sensitive exports.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="./app/">Try Live Cockpit</a>
+            <a class="btn btn-secondary" href="#waitlist">Join Waitlist</a>
+          </div>
+          <div class="hero-meta">
+            <span>Works with NOCA, Skydive, Claude Computer Use, and browser agents</span>
+            <span>No backend required for this preview</span>
+          </div>
+        </div>
+
+        <aside class="preview-card" aria-label="Paused agent awaiting approval">
+          <div class="preview-top">
+            <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="preview-status" id="heroStatus">Paused · awaiting approval</div>
+          </div>
+          <div class="preview-body">
+            <div class="fake-app">
+              <div class="fake-bar">
+                <span>Bill.com · Vendor payout</span>
+                <span>Agent: NOCA-Finance</span>
+              </div>
+              <div class="fake-screen">
+                <div class="invoice-row"><span>Northwind Packaging</span><strong>$1,420.00</strong></div>
+                <div class="invoice-row"><span>Invoice INV-20418</span><span>Due today</span></div>
+                <div class="click-target" id="heroTarget">
+                  <strong>Next click: Pay vendor</strong>
+                  Spend cap exceeded · external payment · policy gate DG-PAY-01
+                  <svg class="cursor-hint" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 3.5 19 12.2l-6.1.5 2.8 6.8-2.7 1.1-2.8-6.8L4 18.8V3.5Z" fill="#0F172A"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <div class="preview-actions">
+              <button class="btn btn-approve" id="heroApprove" type="button">Approve & Resume</button>
+              <button class="btn btn-kill" id="heroReject" type="button">Reject</button>
+            </div>
+            <p class="preview-note" id="heroNote">The agent is frozen on the Pay button until a person decides.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="problem">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Why teams hesitate to leave computer-use agents unattended</h2>
+          <p>These agents can operate the same screens your staff already use. That is powerful — and risky — when the work touches money, customers, or records.</p>
+        </div>
+        <div class="problem-grid">
+          <article class="card">
+            <div class="icon-badge bg-blue">01</div>
+            <h3>Legacy portals without APIs</h3>
+            <p>Carriers, banks, ERPs, and government sites often have no clean integration. Agents fill the gap by clicking, which also means they can click the wrong control.</p>
+          </article>
+          <article class="card">
+            <div class="icon-badge bg-amber">02</div>
+            <h3>Silent misclicks</h3>
+            <p>A shifted layout, a lookalike button, or a stale session can send an agent down the wrong path with no human watching the screen.</p>
+          </article>
+          <article class="card">
+            <div class="icon-badge bg-red">03</div>
+            <h3>Accidental payments and emails</h3>
+            <p>One unreviewed payout, refund, or customer message can create a real financial or reputational incident in seconds.</p>
+          </article>
+          <article class="card">
+            <div class="icon-badge bg-green">04</div>
+            <h3>Zero audit logs</h3>
+            <p>When something goes wrong, teams need to know which agent acted, which policy fired, who approved it, and what changed on screen.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>A control plane built for real operations work</h2>
+          <p>DeskGate sits between your computer-use agent and the apps it operates, so routine steps stay fast and irreversible steps wait for a person.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="card">
+            <div class="icon-badge bg-blue">RB</div>
+            <h3>Visual Workflow Runbooks</h3>
+            <p>Turn a desktop or browser procedure into a readable sequence of steps, screens, and decision points your team can review before an agent runs it.</p>
+          </article>
+          <article class="card">
+            <div class="icon-badge bg-amber">HG</div>
+            <h3>Live Human-in-the-Loop Approval Gates</h3>
+            <p>Pause the agent at the exact click that pays, emails, deletes, or exports. Approvers see the target screen, the data diff, and the policy that fired.</p>
+          </article>
+          <article class="card">
+            <div class="icon-badge bg-green">SG</div>
+            <h3>Spend & Domain Guardrails</h3>
+            <p>Set an autonomous spend cap, require approval for sensitive actions, and keep agents on allowed domains while blocking known-risk destinations.</p>
+          </article>
+          <article class="card">
+            <div class="icon-badge bg-red">KS</div>
+            <h3>One-Click Emergency Kill Switch</h3>
+            <p>Halt every active run immediately when a workflow drifts, a vendor portal changes, or a reviewer wants the agent off the machine.</p>
+          </article>
+          <article class="card">
+            <div class="icon-badge bg-blue">AT</div>
+            <h3>Exportable Audit Trail</h3>
+            <p>Search every agent step and human decision, then export JSON or CSV for finance review, customer disputes, or internal compliance.</p>
+          </article>
+          <article class="card">
+            <div class="icon-badge bg-amber">EX</div>
+            <h3>Portable NOCA/Skydive & SKILL.md Export</h3>
+            <p>Download a YAML policy bundle or a SKILL.md runbook that reflects the guardrails currently active in your workspace.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>How DeskGate works</h2>
+          <p>Three steps take a repetitive workflow from “the agent can probably do this” to “the agent can do this with a person on the gate.”</p>
+        </div>
+        <div class="steps">
+          <article class="card">
+            <div class="step-num">1</div>
+            <h3>Capture the runbook</h3>
+            <p>Describe the workflow as visual steps: open the portal, find the record, prepare the change, and mark which actions are high-stakes.</p>
+          </article>
+          <article class="card">
+            <div class="step-num">2</div>
+            <h3>Gate the risky click</h3>
+            <p>When the agent reaches a payment, outbound email, deletion, or export, DeskGate pauses the run and opens the approval cockpit.</p>
+          </article>
+          <article class="card">
+            <div class="step-num">3</div>
+            <h3>Approve, edit, or stop</h3>
+            <p>A reviewer resumes the agent, edits the pending action, or quarantines it. Every decision lands in the audit trail.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Simple preview pricing</h2>
+          <p>Start with the live cockpit, then grow into team review queues and business guardrails.</p>
+        </div>
+        <div class="price-grid">
+          <article class="card price-card">
+            <h3>Starter</h3>
+            <div class="price">$0<span>/mo</span></div>
+            <ul>
+              <li>1 workspace</li>
+              <li>Live approval cockpit preview</li>
+              <li>Local audit trail</li>
+              <li>SKILL.md export</li>
+            </ul>
+            <a class="btn btn-secondary" href="./app/">Open cockpit</a>
+          </article>
+          <article class="card price-card featured">
+            <h3>Team</h3>
+            <div class="price">$79<span>/mo</span></div>
+            <ul>
+              <li>Shared approval queue</li>
+              <li>Spend and domain guardrails</li>
+              <li>Runbook library</li>
+              <li>CSV and JSON export</li>
+            </ul>
+            <a class="btn btn-primary" href="#waitlist">Join Waitlist</a>
+          </article>
+          <article class="card price-card">
+            <h3>Business</h3>
+            <div class="price">$249<span>/mo</span></div>
+            <ul>
+              <li>Kill switch and policy packs</li>
+              <li>Longer audit retention</li>
+              <li>NOCA/Skydive YAML bundles</li>
+              <li>Priority onboarding</li>
+            </ul>
+            <a class="btn btn-secondary" href="#waitlist">Join Waitlist</a>
+          </article>
+        </div>
+        <p class="price-note">Prices shown here are hypothetical preview pricing for this product demonstration. They are not a live commercial offer.</p>
+      </div>
+    </section>
+
+    <section class="waitlist" id="waitlist">
+      <div class="wrap waitlist-grid">
+        <div>
+          <div class="section-head">
+            <h2>Join the early access waitlist</h2>
+            <p>Tell us which workflow you want to put behind an approval gate. Entries on this preview are stored only in your browser.</p>
+          </div>
+          <div class="saved-box">
+            <h3>Saved local entries</h3>
+            <p>Review or export waitlist signups stored in this browser under <code>deskgate_waitlist</code>.</p>
+            <div class="saved-list" id="savedList"></div>
+            <div class="saved-actions">
+              <button class="btn btn-secondary" id="exportWaitlist" type="button">Export JSON</button>
+              <button class="btn btn-ghost" id="clearWaitlist" type="button">Clear local entries</button>
+            </div>
+          </div>
+        </div>
+        <form class="form-card" id="waitlistForm" novalidate>
+          <div class="confirm" id="waitlistConfirm">You are on the list. This preview saved your request locally in this browser.</div>
+          <div class="form-row">
+            <label for="wlName">Name</label>
+            <input id="wlName" name="name" autocomplete="name" required />
+          </div>
+          <div class="form-row">
+            <label for="wlEmail">Work Email</label>
+            <input id="wlEmail" name="email" type="email" autocomplete="email" required />
+          </div>
+          <div class="form-row">
+            <label for="wlWorkflow">Primary Workflow</label>
+            <select id="wlWorkflow" name="workflow" required>
+              <option value="">Select a workflow</option>
+              <option>Vendor invoice payouts</option>
+              <option>Customer refunds and emails</option>
+              <option>Carrier claims</option>
+              <option>CRM exports</option>
+              <option>Other desktop or web operations</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="wlSize">Team Size</label>
+            <select id="wlSize" name="teamSize" required>
+              <option value="">Select team size</option>
+              <option>Just me</option>
+              <option>2–10</option>
+              <option>11–50</option>
+              <option>51–200</option>
+              <option>200+</option>
+            </select>
+          </div>
+          <div class="form-error" id="waitlistError" role="alert"></div>
+          <button class="btn btn-primary" type="submit">Request early access</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>FAQ</h2>
+          <p>Practical answers for teams evaluating computer-use agents on real business apps.</p>
+        </div>
+        <div class="faq-item">
+          <button type="button" aria-expanded="false">Does DeskGate replace our computer-use agent?<span>+</span></button>
+          <div class="answer">No. DeskGate is the control layer around agents such as NVIDIA NOCA, OpenAI Skydive, Claude Computer Use, and browser or desktop agents. The agent still operates the apps. DeskGate adds runbooks, approval gates, guardrails, and an audit trail.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" aria-expanded="false">Which actions should wait for a person?<span>+</span></button>
+          <div class="answer">Most teams gate payments, refunds, customer emails, record deletions, and sensitive exports. Low-risk steps such as opening a portal, searching a record, or filling a draft can stay autonomous if your policy allows it.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" aria-expanded="false">Can we use DeskGate with apps that have no API?<span>+</span></button>
+          <div class="answer">Yes. That is the point of computer-use agents. DeskGate is designed for legacy portals, vendor sites, and internal tools where the only reliable interface is the screen itself.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" aria-expanded="false">Where is waitlist and cockpit data stored in this preview?<span>+</span></button>
+          <div class="answer">This static preview stores waitlist entries and cockpit state in your browser’s localStorage. Nothing is sent to a DeskGate server. Use Reset Sample Data in the cockpit to restore the demo workspace.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" aria-expanded="false">What happens if a run looks wrong mid-workflow?<span>+</span></button>
+          <div class="answer">Open Policies & Guardrails and use the Global Emergency Kill Switch. Active simulations halt, pending clicks stay frozen, and the event is written to the audit trail.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" aria-expanded="false">Can we take a runbook to another agent stack?<span>+</span></button>
+          <div class="answer">Yes. Export to Agent produces a NOCA/Skydive-compatible YAML policy bundle or a SKILL.md runbook that includes the guardrails currently active in the cockpit.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>© 2026 DeskGate. Human approval for computer-use agents.</div>
+      <div class="footer-links">
+        <button type="button" data-modal="privacy">Privacy Policy</button>
+        <button type="button" data-modal="terms">Terms of Service</button>
+        <a href="./app/">Live Cockpit</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+    <div class="modal-card">
+      <h2 id="privacyTitle">Privacy Policy</h2>
+      <p>This preview site does not operate a DeskGate backend. Waitlist submissions and cockpit sample data stay in your browser’s localStorage. We do not collect analytics on this static demonstration.</p>
+      <p>If a production DeskGate service launches later, a full privacy policy will describe account data, audit retention, subprocessors, and deletion requests. Until then, clear your browser storage to remove local preview data.</p>
+      <p>Placeholder notice: this page is a product preview, not a live hosted service.</p>
+      <button class="btn btn-secondary" type="button" data-close>Close</button>
+    </div>
+  </div>
+
+  <div class="modal" id="termsModal" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
+    <div class="modal-card">
+      <h2 id="termsTitle">Terms of Service</h2>
+      <p>DeskGate on this site is an interactive product preview. Sample invoices, refunds, claims, and CRM records are fictional. Do not use this preview to move real money or send real customer messages.</p>
+      <p>Hypothetical pricing is for illustration only. A future production service would publish complete terms covering acceptable use, agent safety, customer responsibilities, and limitation of liability.</p>
+      <p>Placeholder notice: these terms apply only to this static demonstration.</p>
+      <button class="btn btn-secondary" type="button" data-close>Close</button>
+    </div>
+  </div>
+
+  <script src="./js/landing.js"></script>
+</body>
+</html>
